@@ -10,9 +10,13 @@ if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
 }
 
+// Use test database when NODE_ENV is test
+const dbName =
+  process.env.NODE_ENV === 'test' ? 'tradefox-test.db' : 'tradefox.db';
+
 export const AppDataSource = new DataSource({
   type: 'better-sqlite3',
-  database: path.join(dataDir, 'tradefox.db'),
+  database: path.join(dataDir, dbName),
   entities: [TradeEntity, WalletEntity],
   synchronize: true, // Set to false in production and use migrations instead
   logging: false,

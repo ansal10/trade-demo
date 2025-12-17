@@ -1,10 +1,27 @@
 version: '3.8'
 
 services:
+  # Test service - run tests
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: test
+    container_name: tradefox-test
+    environment:
+      - NODE_ENV=test
+      - DATA_DIR=/app/data
+    volumes:
+      # Mount coverage output
+      - ./coverage:/app/coverage
+    command: yarn test
+
+  # Production app service
   app:
     build:
       context: .
       dockerfile: Dockerfile
+      target: production
     image: tradefox:latest
     container_name: tradefox-app
     ports:

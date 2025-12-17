@@ -12,5 +12,4 @@ coverage
 *.db
 data
 README.md
-test
 *.md
