@@ -72,7 +72,19 @@ export class TradeService {
 
   async getPortfolio(user_id: number) {
     const wallets = await WalletEntity.find({ where: { userId: user_id } });
-    return wallets;
+    const portfolio = wallets.map((wallet) => {
+      const currentPrice = this.getCurrentPrice(wallet.symbol);
+      const unrealizedPnl = Number(
+        ((currentPrice - wallet.averageCost) * wallet.quantity).toFixed(2),
+      );
+      const data = {
+        ...wallet,
+        currentPrice,
+        unrealizedPnl,
+      };
+      return data;
+    });
+    return portfolio;
   }
 
   async getPnl(user_id: number) {
@@ -87,8 +99,6 @@ export class TradeService {
       .andWhere('trade.side = :side', { side: TradeSide.SELL })
       .groupBy('trade.symbol')
       .getRawMany<{ symbol: TradeSymbol; realized_pnl: number }>();
-
-    console.log({ realizedPnlBySymbol });
 
     const pnlBySymbol = wallets.map((wallet) => {
       const symbol = wallet.symbol;
