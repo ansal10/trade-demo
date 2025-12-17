@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tradefox:latest
+    container_name: tradefox-app
+    ports:
+      - '3000:3000'
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - DATA_DIR=/app/data
+    volumes:
+      # Persist SQLite database file
+      - ./data:/app/data
+    working_dir: /app
+    restart: unless-stopped
