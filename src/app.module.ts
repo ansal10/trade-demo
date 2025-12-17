@@ -1,10 +1,15 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { initializeDataSource } from './db/datasource';
+import { TradeController } from './app/api/trade/trade.controller';
+import { TradeService } from './app/api/trade/trade.service';
 
 @Module({
   imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [TradeController],
+  providers: [TradeService],
 })
-export class AppModule {}
+export class AppModule {
+  async onModuleInit() {
+    await initializeDataSource();
+  }
+}
